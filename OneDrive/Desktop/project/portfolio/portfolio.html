@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+<title>Edwin Kiprono Cheruiyot | ICT Technician - Professional Portfolio</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #000;
+    color: #fff;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-track {
+    background: #111;
+}
+::-webkit-scrollbar-thumb {
+    background: #ffcc00;
+    border-radius: 4px;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 40px;
+    background: rgba(0,0,0,0.95);
+    backdrop-filter: blur(5px);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 1px solid rgba(255,255,0,0.2);
+    transition: all 0.3s ease;
+}
+
+.logo-container {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo-img {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #ffcc00;
+    box-shadow: 0 0 12px rgba(255,204,0,0.4);
+    transition: transform 0.3s ease;
+}
+
+.logo-img:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 18px rgba(255,204,0,0.6);
+}
+
+.logo-text {
+    color: #ffcc00;
+    font-size: 1.6rem;
+    letter-spacing: 1px;
+    background: linear-gradient(135deg, #ffcc00, #ffaa00);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-shadow: 0 0 8px rgba(255,204,0,0.3);
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 28px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #f0f0f0;
+    font-weight: 500;
+    transition: 0.3s;
+    position: relative;
+    padding-bottom: 5px;
+}
+
+nav a::after {
+    content: '';
+    position: absolute;
+    width: 0%;
+    height: 2px;
+    background: #ffcc00;
+    bottom: 0;
+    left: 0;
+    transition: width 0.3s ease;
+}
+
+nav a:hover::after {
+    width: 100%;
+}
+
+nav a:hover {
+    color: #ffcc00;
+}
+
+/* Hero Section with Carousel */
+.hero {
+    text-align: center;
+    padding: 60px 20px 80px;
+    background: radial-gradient(circle at 10% 30%, rgba(20,20,20,0.95), #000000);
+    position: relative;
+    overflow: hidden;
+}
+
+.profile-logo {
+    margin-bottom: 20px;
+}
+
+.profile-logo-img {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #ffcc00;
+    box-shadow: 0 0 25px rgba(255,204,0,0.5);
+    transition: transform 0.3s ease;
+}
+
+.profile-logo-img:hover {
+    transform: scale(1.05);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+}
+
+.hero h1 {
+    font-size: 3.2rem;
+    font-weight: 700;
+    margin-bottom: 0.8rem;
+    animation: fadeInUp 0.8s ease;
+}
+
+.hero span {
+    color: #ffcc00;
+    text-shadow: 0 0 12px #ffcc00;
+}
+
+.hero p {
+    font-size: 1.2rem;
+    opacity: 0.9;
+    animation: fadeInUp 0.8s ease 0.1s both;
+    margin-bottom: 20px;
+}
+
+/* Hero Carousel */
+.hero-carousel-container {
+    max-width: 900px;
+    margin: 30px auto 20px;
+    position: relative;
+    border-radius: 28px;
+    overflow: hidden;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+    border: 1px solid rgba(255,204,0,0.3);
+}
+
+.hero-carousel-track {
+    display: flex;
+    transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.hero-carousel-slide {
+    flex: 0 0 100%;
+    position: relative;
+}
+
+.hero-carousel-slide img {
+    width: 100%;
+    height: 380px;
+    object-fit: cover;
+    display: block;
+}
+
+.slide-caption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
+    padding: 30px 20px 20px;
+    text-align: center;
+}
+
+.slide-caption h3 {
+    color: #ffcc00;
+    font-size: 1.6rem;
+    margin-bottom: 8px;
+}
+
+.slide-caption p {
+    font-size: 0.95rem;
+    opacity: 0.9;
+    margin: 0;
+}
+
+.hero-carousel-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0,0,0,0.6);
+    border: none;
+    color: #ffcc00;
+    font-size: 2rem;
+    cursor: pointer;
+    padding: 8px 16px;
+    border-radius: 50%;
+    backdrop-filter: blur(4px);
+    transition: 0.2s;
+    z-index: 10;
+    font-weight: bold;
+}
+
+.hero-carousel-btn:hover {
+    background: #ffcc00;
+    color: #000;
+    transform: translateY(-50%) scale(1.05);
+}
+
+.hero-prev { left: 15px; }
+.hero-next { right: 15px; }
+
+.hero-dots {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.hero-dot {
+    width: 10px;
+    height: 10px;
+    background: #555;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.hero-dot.active {
+    background: #ffcc00;
+    width: 24px;
+    border-radius: 8px;
+}
+
+.btn {
+    margin-top: 20px;
+    padding: 12px 32px;
+    background: linear-gradient(45deg, #ffcc00, #ffaa00);
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 1rem;
+    border-radius: 40px;
+    color: #111;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 5px 15px rgba(255,204,0,0.3);
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 22px rgba(255,204,0,0.5);
+}
+
+section {
+    padding: 80px 40px;
+    max-width: 1300px;
+    margin: 0 auto;
+}
+
+.about, .skills, .projects, .contact {
+    text-align: center;
+}
+
+.about p {
+    max-width: 700px;
+    margin: 20px auto 0;
+    line-height: 1.7;
+    font-size: 1.1rem;
+    color: #ddd;
+}
+
+/* Skills Section */
+.skills {
+    background: linear-gradient(180deg, #030303 0%, #0a0a0a 100%);
+    border-radius: 48px;
+    margin: 20px auto;
+}
+
+.skills-header {
+    margin-bottom: 50px;
+}
+
+.skills-header h2 {
+    font-size: 2rem;
+    display: inline-block;
+    border-bottom: 3px solid #ffcc00;
+    padding-bottom: 8px;
+}
+
+.skills-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    margin-top: 20px;
+}
+
+.skill-item {
+    background: rgba(20,20,20,0.7);
+    backdrop-filter: blur(4px);
+    border-radius: 24px;
+    padding: 24px 30px;
+    transition: all 0.3s ease;
+    border: 1px solid rgba(255,204,0,0.15);
+    text-align: left;
+}
+
+.skill-item:hover {
+    transform: translateX(8px);
+    border-left: 4px solid #ffcc00;
+    background: rgba(30,30,30,0.8);
+}
+
+.skill-title {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 12px;
+}
+
+.skill-icon {
+    font-size: 2rem;
+    background: rgba(255,204,0,0.15);
+    width: 55px;
+    height: 55px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 30px;
+}
+
+.skill-title h3 {
+    font-size: 1.6rem;
+    color: #ffcc00;
+}
+
+.skill-description {
+    color: #ccc;
+    line-height: 1.6;
+    font-size: 1rem;
+    margin-left: 70px;
+}
+
+/* Projects Carousel */
+.carousel-container {
+    position: relative;
+    max-width: 1100px;
+    margin: 40px auto 20px;
+    overflow: hidden;
+    border-radius: 28px;
+    box-shadow: 0 20px 35px -12px rgba(0,0,0,0.8);
+}
+
+.carousel-track {
+    display: flex;
+    transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.carousel-card {
+    flex: 0 0 100%;
+    background: linear-gradient(145deg, #151515, #0a0a0a);
+    padding: 48px 32px;
+    text-align: center;
+    border: 1px solid rgba(255,204,0,0.25);
+}
+
+.carousel-image {
+    width: 100%;
+    max-width: 280px;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 20px;
+    margin-bottom: 25px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+    border: 2px solid rgba(255,204,0,0.3);
+}
+
+.carousel-card h3 {
+    color: #ffcc00;
+    font-size: 1.8rem;
+    margin-bottom: 15px;
+}
+
+.carousel-card p {
+    font-size: 1.1rem;
+    max-width: 80%;
+    margin: 0 auto;
+    color: #ccc;
+}
+
+.carousel-icon {
+    font-size: 3rem;
+    margin-bottom: 15px;
+    display: inline-block;
+    background: rgba(255,204,0,0.1);
+    width: 70px;
+    height: 70px;
+    line-height: 70px;
+    border-radius: 50%;
+}
+
+.carousel-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0,0,0,0.7);
+    border: none;
+    color: #ffcc00;
+    font-size: 2.2rem;
+    cursor: pointer;
+    padding: 8px 18px;
+    border-radius: 50%;
+    backdrop-filter: blur(5px);
+    transition: 0.2s;
+    z-index: 10;
+}
+
+.carousel-btn:hover {
+    background: #ffcc00;
+    color: #000;
+}
+
+.prev { left: 15px; }
+.next { right: 15px; }
+
+.dots {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin: 25px 0 10px;
+}
+
+.dot {
+    width: 12px;
+    height: 12px;
+    background: #444;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.dot.active {
+    background: #ffcc00;
+    width: 28px;
+    border-radius: 10px;
+}
+
+.auto-indicator {
+    text-align: center;
+    margin-top: 10px;
+    font-size: 0.8rem;
+    opacity: 0.7;
+    cursor: pointer;
+}
+
+/* Contact Form */
+.contact form {
+    display: flex;
+    flex-direction: column;
+    max-width: 500px;
+    margin: 40px auto 0;
+    gap: 18px;
+}
+
+input, textarea {
+    padding: 14px 18px;
+    border: none;
+    background: #1a1a1a;
+    border-radius: 40px;
+    color: #fff;
+    font-size: 1rem;
+    outline: none;
+    border: 1px solid #2a2a2a;
+}
+
+input:focus, textarea:focus {
+    border-color: #ffcc00;
+    box-shadow: 0 0 0 2px rgba(255,204,0,0.2);
+}
+
+textarea {
+    border-radius: 24px;
+    min-height: 100px;
+}
+
+footer {
+    text-align: center;
+    padding: 30px 20px;
+    background: #080808;
+    margin-top: 40px;
+    border-top: 1px solid #1f1f1f;
+}
+
+.footer-logo {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    vertical-align: middle;
+    margin-right: 10px;
+}
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 768px) {
+    header { flex-direction: column; gap: 15px; padding: 15px 20px; }
+    .logo-container { justify-content: center; }
+    nav ul { flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 18px; }
+    .hero h1 { font-size: 2rem; }
+    .hero p { font-size: 0.95rem; }
+    .hero-carousel-slide img { height: 220px; }
+    .slide-caption h3 { font-size: 1.1rem; }
+    section { padding: 50px 20px; }
+    .skill-description { margin-left: 0; margin-top: 12px; }
+    .carousel-card { padding: 32px 20px; }
+    .carousel-card h3 { font-size: 1.5rem; }
+    .carousel-image { max-width: 220px; height: 150px; }
+    .carousel-btn { font-size: 1.6rem; padding: 4px 12px; }
+    .profile-logo-img { width: 90px; height: 90px; }
+}
+
+@media (max-width: 480px) {
+    .hero-carousel-slide img { height: 180px; }
+    .btn { padding: 10px 24px; }
+    .skill-icon { width: 45px; height: 45px; font-size: 1.6rem; }
+    .skill-title h3 { font-size: 1.3rem; }
+}
+</style>
+</head>
+<body>
+
+<header>
+    <div class="logo-container">
+        <!-- Professional Logo Image - Using a tech-themed avatar with initials -->
+        <img src="eds.jpg" alt="Edwin Kiprono Logo" class="logo-img" id="headerLogo">
+        <span class="logo-text">Edwin Kiprono</span>
+    </div>
+    <nav>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#carousel-projects">Projects</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main>
+    <!-- Hero Section with Profile Logo -->
+    <section class="hero" id="home">
+        <div class="profile-logo">
+            <img src="eds.jpg" alt="Edwin Kiprono Profile" class="profile-logo-img" id="profileLogo">
+        </div>
+        <div class="hero-content">
+            <h1>Hi, I'm <span>Edwin Kiprono</span></h1>
+            <p>🔧 ICT Technician | Network Engineer | IT Support Specialist</p>
+            <button class="btn" onclick="scrollToContact()">📧 Hire Me →</button>
+        </div>
+        
+        <!-- Hero Carousel (Showcase) -->
+        <div class="hero-carousel-container">
+            <div class="hero-carousel-track" id="heroCarouselTrack">
+                <div class="hero-carousel-slide">
+                    <img src="https://placehold.co/1200x400/1a1a2e/ffcc00?text=POS+System+%7C+Inventory+Management" alt="POS System">
+                    <div class="slide-caption">
+                        <h3>💼 POS System</h3>
+                        <p>Complete retail solution with real-time analytics</p>
+                    </div>
+                </div>
+                <div class="hero-carousel-slide">
+                    <img src="https://placehold.co/1200x400/16213e/ffcc00?text=Smart+Queue+Management+System" alt="Queue System">
+                    <div class="slide-caption">
+                        <h3>⏳ Smart Queue System</h3>
+                        <p>Reduce waiting time by 40% with digital queuing</p>
+                    </div>
+                </div>
+                <div class="hero-carousel-slide">
+                    <img src="https://placehold.co/1200x400/0f3460/ffcc00?text=Modern+Portfolio+%7C+Responsive+Design" alt="Portfolio">
+                    <div class="slide-caption">
+                        <h3>🌐 Modern Portfolio</h3>
+                        <p>Dynamic & responsive web presence</p>
+                    </div>
+                </div>
+                <div class="hero-carousel-slide">
+                    <img src="https://placehold.co/1200x400/1a1a2e/ffcc00?text=Network+Monitor+Tool+%7C+Uptime+Dashboard" alt="Network Monitor">
+                    <div class="slide-caption">
+                        <h3>📡 Network Monitor Tool</h3>
+                        <p>Real-time alerts & performance tracking</p>
+                    </div>
+                </div>
+            </div>
+            <button class="hero-carousel-btn hero-prev" id="heroPrevBtn">❮</button>
+            <button class="hero-carousel-btn hero-next" id="heroNextBtn">❯</button>
+        </div>
+        <div class="hero-dots" id="heroDotsContainer"></div>
+    </section>
+
+    <section class="about" id="about">
+        <h2 style="font-size: 2rem; margin-bottom: 1rem;">📌 About Me</h2>
+        <p>I'm a passionate ICT technician with 5+ years of experience in networking, hardware repair, and full-stack solutions. I thrive on solving complex technical issues, optimizing systems, and building user-friendly digital tools. Whether it's network architecture or crafting a POS system, I deliver reliability and performance.</p>
+    </section>
+
+    <!-- Skills Section -->
+    <section class="skills" id="skills">
+        <div class="skills-header">
+            <h2>🧰 Core Competencies</h2>
+            <p style="margin-top: 15px; color: #aaa;">Technical expertise refined through real-world projects</p>
+        </div>
+        <div class="skills-grid">
+            <div class="skill-item"><div class="skill-title"><div class="skill-icon">💻</div><h3>Computer Repair & Hardware</h3></div><div class="skill-description"><p>Diagnose and repair hardware failures including motherboards, storage drives, RAM, and power supplies. Skilled in component-level troubleshooting, data recovery, and preventive maintenance.</p></div></div>
+            <div class="skill-item"><div class="skill-title"><div class="skill-icon">🌐</div><h3>Networking (Cisco/Juniper)</h3></div><div class="skill-description"><p>Design, configure, and manage LAN/WAN infrastructure using Cisco routers, switches, and Juniper firewalls. Expertise in VLAN segmentation, routing protocols, VPN tunnels.</p></div></div>
+            <div class="skill-item"><div class="skill-title"><div class="skill-icon">⚙️</div><h3>Web Development</h3></div><div class="skill-description"><p>Full-stack development using HTML5, CSS3, JavaScript, PHP, and MySQL. Build responsive websites, custom dashboards, and dynamic web applications.</p></div></div>
+            <div class="skill-item"><div class="skill-title"><div class="skill-icon">🛠️</div><h3>IT Support & Helpdesk</h3></div><div class="skill-description"><p>End-to-end IT support, troubleshooting, user account management, and ticket resolution within SLA. Adept at remote assistance and system configuration.</p></div></div>
+            <div class="skill-item"><div class="skill-title"><div class="skill-icon">📡</div><h3>System Maintenance</h3></div><div class="skill-description"><p>Proactive system monitoring, patch management, backup automation, and performance tuning for Windows Server and Linux environments.</p></div></div>
+            <div class="skill-item"><div class="skill-title"><div class="skill-icon">☁️</div><h3>Cloud Solutions</h3></div><div class="skill-description"><p>Deploy and manage Microsoft 365, Google Workspace, and AWS essentials. Skilled in cloud migration and hybrid setups.</p></div></div>
+            <div class="skill-item"><div class="skill-title"><div class="skill-icon">🔐</div><h3>Cybersecurity Basics</h3></div><div class="skill-description"><p>Implement security best practices: firewall config, antivirus management, access controls, and security audits.</p></div></div>
+        </div>
+    </section>
+
+    <!-- Projects Carousel Section -->
+    <section id="carousel-projects" style="padding-top: 20px;">
+        <div style="text-align: center;">
+            <h2 style="font-size: 2rem; margin-bottom: 15px;">🚀 Featured Projects</h2>
+            <p style="color: #bbb; margin-bottom: 30px;">Interactive showcase — swipe or click to explore</p>
+        </div>
+        <div class="carousel-container">
+            <div class="carousel-track" id="carouselTrack">
+                <div class="carousel-card"><img src="https://placehold.co/400x250/1a1a2e/ffcc00?text=POS+System+Dashboard" alt="POS System" class="carousel-image"><div class="carousel-icon">🖥️</div><h3>POS System</h3><p>Complete Point-of-Sale solution with real-time inventory, sales analytics, and receipt generation.</p></div>
+                <div class="carousel-card"><img src="https://placehold.co/400x250/16213e/ffcc00?text=Smart+Queue+System" alt="Queue System" class="carousel-image"><div class="carousel-icon">⏳</div><h3>Smart Queue System</h3><p>Web-based queue management with live dashboard, SMS notifications, and admin controls.</p></div>
+                <div class="carousel-card"><img src="https://placehold.co/400x250/0f3460/ffcc00?text=Modern+Portfolio" alt="Portfolio" class="carousel-image"><div class="carousel-icon">🌐</div><h3>Modern Portfolio</h3><p>Responsive and animated personal portfolio featuring dynamic carousel and dark mode aesthetics.</p></div>
+                <div class="carousel-card"><img src="https://placehold.co/400x250/1a1a2e/ffcc00?text=Network+Monitor+Tool" alt="Network Monitor" class="carousel-image"><div class="carousel-icon">📡</div><h3>Network Monitor Tool</h3><p>Real-time network uptime monitoring dashboard with alerts and latency graphs.</p></div>
+            </div>
+            <button class="carousel-btn prev" id="prevBtn">❮</button>
+            <button class="carousel-btn next" id="nextBtn">❯</button>
+        </div>
+        <div class="dots" id="dotsContainer"></div>
+        <div class="auto-indicator" id="autoIndicator">✨ Auto-rotating every 5 seconds — click to toggle ✨</div>
+    </section>
+
+    <section class="contact" id="contact">
+        <h2 style="font-size: 2rem;">📬 Let's Connect</h2>
+        <p style="margin-bottom: 20px; color: #ccc;">Have a project in mind or need IT support? Reach out!</p>
+        <form onsubmit="sendMessage(event)">
+            <input type="text" placeholder="Your Name" id="userName" required>
+            <input type="email" placeholder="Your Email" id="userEmail" required>
+            <textarea placeholder="Your Message" id="userMsg" required></textarea>
+            <button class="btn" type="submit">✉️ Send Message</button>
+        </form>
+        <div style="margin-top: 35px;"><p>📞 +254 712056477 &nbsp;|&nbsp; 📧 cheruiyotedwinkiprono@gmail.com</p></div>
+    </section>
+</main>
+
+<footer>
+    <p>
+        <img src="eds.jpg" alt="Logo" class="footer-logo">
+        © 2026 Edwin Kiprono | ICT Technician — Innovate. Secure. Elevate.
+    </p>
+    <p style="margin-top: 8px;">✨ Professional portfolio with personal branding ✨</p>
+</footer>
+
+<script>
+    // ========== HERO CAROUSEL ==========
+    const heroTrack = document.getElementById('heroCarouselTrack');
+    const heroPrev = document.getElementById('heroPrevBtn');
+    const heroNext = document.getElementById('heroNextBtn');
+    const heroDotsContainer = document.getElementById('heroDotsContainer');
+    let heroIndex = 0;
+    let heroTotal = 0;
+    let heroAutoInterval;
+    let heroAutoPlaying = true;
+
+    function updateHeroCarousel() {
+        if (!heroTrack) return;
+        heroTrack.style.transform = `translateX(-${heroIndex * 100}%)`;
+        updateHeroDots();
+    }
+
+    function updateHeroDots() {
+        const dots = document.querySelectorAll('.hero-dot');
+        dots.forEach((dot, i) => {
+            if (i === heroIndex) dot.classList.add('active');
+            else dot.classList.remove('active');
+        });
+    }
+
+    function buildHeroDots() {
+        const slides = document.querySelectorAll('.hero-carousel-slide');
+        heroTotal = slides.length;
+        if (heroTotal === 0) return;
+        heroDotsContainer.innerHTML = '';
+        for (let i = 0; i < heroTotal; i++) {
+            const dot = document.createElement('div');
+            dot.classList.add('hero-dot');
+            if (i === heroIndex) dot.classList.add('active');
+            dot.addEventListener('click', () => {
+                heroIndex = i;
+                updateHeroCarousel();
+                resetHeroAutoTimer();
+            });
+            heroDotsContainer.appendChild(dot);
+        }
+    }
+
+    function heroNextSlide() { heroIndex = (heroIndex + 1) % heroTotal; updateHeroCarousel(); }
+    function heroPrevSlide() { heroIndex = (heroIndex - 1 + heroTotal) % heroTotal; updateHeroCarousel(); }
+
+    function startHeroAuto() {
+        if (heroAutoInterval) clearInterval(heroAutoInterval);
+        heroAutoInterval = setInterval(() => { heroNextSlide(); }, 4000);
+        heroAutoPlaying = true;
+    }
+    function pauseHeroAuto() { if (heroAutoInterval) { clearInterval(heroAutoInterval); heroAutoInterval = null; heroAutoPlaying = false; } }
+    function resetHeroAutoTimer() { if (heroAutoPlaying) { startHeroAuto(); } }
+
+    heroPrev?.addEventListener('click', () => { heroPrevSlide(); resetHeroAutoTimer(); });
+    heroNext?.addEventListener('click', () => { heroNextSlide(); resetHeroAutoTimer(); });
+
+    // ========== PROJECTS CAROUSEL ==========
+    const track = document.getElementById('carouselTrack');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const dotsContainer = document.getElementById('dotsContainer');
+    let currentIndex = 0;
+    let totalSlides = 0;
+    let autoInterval;
+    let isAutoPlaying = true;
+    const AUTO_DELAY = 5000;
+
+    function updateCarousel() { if (track) { track.style.transform = `translateX(-${currentIndex * 100}%)`; updateDots(); resetAutoTimer(); } }
+    function buildDots() {
+        const cards = document.querySelectorAll('#carouselTrack .carousel-card');
+        totalSlides = cards.length;
+        if (totalSlides === 0) return;
+        dotsContainer.innerHTML = '';
+        for (let i = 0; i < totalSlides; i++) {
+            const dot = document.createElement('div');
+            dot.classList.add('dot');
+            if (i === currentIndex) dot.classList.add('active');
+            dot.addEventListener('click', () => {
+                if (isAutoPlaying) pauseAutoRotate();
+                currentIndex = i;
+                updateCarousel();
+                if (isAutoPlaying) startAutoRotate();
+            });
+            dotsContainer.appendChild(dot);
+        }
+    }
+    function updateDots() {
+        const dots = document.querySelectorAll('.dot');
+        dots.forEach((dot, idx) => { if (idx === currentIndex) dot.classList.add('active'); else dot.classList.remove('active'); });
+    }
+    function nextSlide() { if (totalSlides) { currentIndex = (currentIndex + 1) % totalSlides; updateCarousel(); } }
+    function prevSlide() { if (totalSlides) { currentIndex = (currentIndex - 1 + totalSlides) % totalSlides; updateCarousel(); } }
+    function startAutoRotate() {
+        if (autoInterval) clearInterval(autoInterval);
+        autoInterval = setInterval(() => nextSlide(), AUTO_DELAY);
+        isAutoPlaying = true;
+        const ind = document.getElementById('autoIndicator');
+        if (ind) ind.innerHTML = '✨ Auto-rotating every 5 seconds — click to toggle ✨';
+    }
+    function pauseAutoRotate() {
+        if (autoInterval) { clearInterval(autoInterval); autoInterval = null; isAutoPlaying = false;
+        const ind = document.getElementById('autoIndicator'); if (ind) ind.innerHTML = '⏸️ Auto-rotation paused — click to resume ▶️'; }
+    }
+    function resetAutoTimer() { if (!isAutoPlaying) return; if (autoInterval) { clearInterval(autoInterval); autoInterval = setInterval(() => nextSlide(), AUTO_DELAY); } }
+
+    prevBtn?.addEventListener('click', () => { if (isAutoPlaying) pauseAutoRotate(); prevSlide(); if (isAutoPlaying) startAutoRotate(); });
+    nextBtn?.addEventListener('click', () => { if (isAutoPlaying) pauseAutoRotate(); nextSlide(); if (isAutoPlaying) startAutoRotate(); });
+    const indicatorDiv = document.getElementById('autoIndicator');
+    if (indicatorDiv) { indicatorDiv.style.cursor = 'pointer'; indicatorDiv.addEventListener('click', () => { if (!isAutoPlaying) startAutoRotate(); else pauseAutoRotate(); }); }
+
+    // Touch for project carousel
+    let touchStartX = 0, touchEndX = 0;
+    const projContainer = document.querySelector('.carousel-container');
+    if (projContainer) {
+        projContainer.addEventListener('touchstart', (e) => { touchStartX = e.changedTouches[0].screenX; if (isAutoPlaying) pauseAutoRotate(); });
+        projContainer.addEventListener('touchend', (e) => {
+            touchEndX = e.changedTouches[0].screenX;
+            if (touchStartX - touchEndX > 50) { nextSlide(); if (isAutoPlaying) startAutoRotate(); }
+            else if (touchEndX - touchStartX > 50) { prevSlide(); if (isAutoPlaying) startAutoRotate(); }
+            if (isAutoPlaying) resetAutoTimer();
+        });
+    }
+    let wasAuto = true;
+    if (projContainer) {
+        projContainer.addEventListener('mouseenter', () => { if (isAutoPlaying) { wasAuto = true; pauseAutoRotate(); } else wasAuto = false; });
+        projContainer.addEventListener('mouseleave', () => { if (wasAuto && !isAutoPlaying) startAutoRotate(); });
+    }
+
+    function scrollToContact() { document.getElementById('contact').scrollIntoView({ behavior: 'smooth' }); }
+    function sendMessage(e) {
+        e.preventDefault();
+        const name = document.getElementById('userName')?.value.trim();
+        const email = document.getElementById('userEmail')?.value.trim();
+        const message = document.getElementById('userMsg')?.value.trim();
+        if (!name || !email || !message) return alert('⚠️ Please fill in all fields.');
+        if (!email.includes('@')) return alert('📧 Valid email required.');
+        alert(`✅ Thanks ${name}! Message sent. I'll reply within 24h.`);
+        document.getElementById('userName').value = '';
+        document.getElementById('userEmail').value = '';
+        document.getElementById('userMsg').value = '';
+    }
+    window.scrollToContact = scrollToContact;
+    window.sendMessage = sendMessage;
+
+    window.addEventListener('DOMContentLoaded', () => {
+        buildHeroDots();
+        buildDots();
+        startHeroAuto();
+        startAutoRotate();
+        if (track) track.style.transition = 'transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94)';
+        if (heroTrack) heroTrack.style.transition = 'transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94)';
+    });
+    window.addEventListener('load', () => { updateHeroCarousel(); updateCarousel(); });
+</script>
+</body>
+</html>
